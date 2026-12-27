@@ -1,0 +1,17 @@
+name: instagram-replies
+on:
+  schedule:
+    - cron: '*/5 * * * *'   # GitHub may delay runs by a few minutes
+  workflow_dispatch:
+concurrency: replies
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node replies.mjs
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
